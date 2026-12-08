@@ -1,0 +1,37 @@
+* {
+	margin: 0;
+	padding: 0;
+	color: #2e2e2e;	
+}
+
+li {
+	list-style: none;	
+}
+
+a {
+	text-decoration: none;
+	color: 2e2e2e;
+}
+
+input[type='test']
+input[type='password']
+input[type='email']
+input[type='number'] {
+	border: 1px solid #dadada; 
+	border-radius: 5px;
+	padding: 10px; 
+}
+
+input[type='butten']
+input[type='reset'] {
+	border: 1px solid #dadada; 
+	border-radius: 5px; 
+	padding: 10px; 
+	cursor: pointer;
+}
+
+select {
+	border: 1px solid #dadada; 
+	border-radius: 5px; 
+	padding: 10px;
+}

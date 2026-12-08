@@ -1,0 +1,92 @@
+
+# =====================================
+# Java
+# =====================================
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# =====================================
+# Build 결과물
+# =====================================
+target/
+build/
+out/
+bin/
+
+# =====================================
+# Eclipse / STS
+# =====================================
+.metadata/
+.settings/
+.classpath
+.project
+.factorypath
+.springBeans
+
+# =====================================
+# IntelliJ IDEA
+# =====================================
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# =====================================
+# VS Code
+# =====================================
+.vscode/
+
+# =====================================
+# Gradle
+# =====================================
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# =====================================
+# Maven
+# =====================================
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# =====================================
+# OS
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================
+# Logs / Temporary
+# =====================================
+logs/
+temp/
+tmp/
+*.tmp
+*.bak
+*.swp
+
+# =====================================
+# Environment / Secret
+# =====================================
+.env
+.env.*
+!.env.example
+
+# =====================================
+# Database / Local Settings
+# =====================================
+application-local.properties
+application-local.yml
+application-secret.properties
+application-secret.yml
+
+# =====================================
+# Upload / Runtime
+# =====================================
+uploads/
