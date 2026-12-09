@@ -5,7 +5,7 @@
 }
 
 li {
-	list-style: none;	
+	list-style: none;
 }
 
 a {
@@ -13,16 +13,16 @@ a {
 	color: 2e2e2e;
 }
 
-input[type='test']
-input[type='password']
-input[type='email']
+input[type='text'],
+input[type='password'],
+input[type='email'],
 input[type='number'] {
 	border: 1px solid #dadada; 
 	border-radius: 5px;
 	padding: 10px; 
 }
 
-input[type='butten']
+input[type='button'],
 input[type='reset'] {
 	border: 1px solid #dadada; 
 	border-radius: 5px; 
