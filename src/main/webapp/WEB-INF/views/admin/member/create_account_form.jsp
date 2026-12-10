@@ -28,7 +28,7 @@
 			
 			<div class="create_account_form">
 				<form 
-					action="<c:url value='/admin/member/createAccountConfirm'/>" 
+					action="<c:url value='/admin/member/createAccountConFirm'/>" 
 					name="create_account_form" 
 					method="POST">
 					

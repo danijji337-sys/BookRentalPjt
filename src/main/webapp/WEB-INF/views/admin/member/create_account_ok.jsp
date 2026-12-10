@@ -9,9 +9,8 @@
 <meta charset="UTF-8">
 <jsp:include page="../../include/title.jsp" />
 
-<link href="<c:url value='/resources/css/admin/create_account_form.css'/>" rel="stylesheet" type="text/css">
+<link href="<c:url value='/resources/css/admin/create_account_result.css'/>" rel="stylesheet" type="text/css">
 
-<jsp:include page="../include/create_account_form_js.jsp" />
 
 </head>
 <body>
@@ -23,34 +22,9 @@
 	<section>
 		<div id="section_wrap">
 			<div class="word">
-				<h3>CREAT ACCOUNT FORM</h3>
+				<h3>CREAT ACCOUNT SUCCESS</h3>
 			</div>
 			
-			<div class="create_account_form">
-				<form 
-					action="<c:url value='/admin/createAccountConfirm'/>" 
-					name="create_account_form" 
-					method="POST">
-				
-					<input type="text" name="a_m_id" placeholder="INPUT ADMIN ID"><br>
-					<input type="password" name="a_m_pw" placeholder="INPUT ADMIN PW"><br>
-					<input type="password" name="a_m_pw_again" placeholder="INPUT ADMIN PW AGAIN"><br>
-					<input type="text" name="a_m_id" placeholder="INPUT ADMIN ID"><br>
-					<select name="a_m_gender">
-						<option value="">SELECT ADMIN GENDER</option>
-						<option value="M">MAN</option>
-						<option value="W">WOMAN</option>
-					</select>
-					<br>
-					<input type="text" name="a_m_part" placeholder="INPUT ADMIN PART"><br>
-					<input type="text" name="a_m_position" placeholder="INPUT ADMIN POSITION"><br>
-					<input type="email" name="a_m_MAIL" placeholder="INPUT ADMIN MAIL"><br>
-					<input type="text" name="a_m_phone" placeholder="INPUT ADMIN PHONE"><br>
-					<input type="button" value="ceate account" onclick="createAccountForm();">
-					<input type="reset" value="reset">
-					
-				</form>
-			</div>
 			<div class="login">
 				<a href="<c:url value='/admin/member/loginform'/>">LOGIN</a>
 			</div>
