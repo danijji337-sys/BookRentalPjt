@@ -21,7 +21,7 @@ section {
 }
 
 #section_wrap div.login a,
-#section_wrap div.others {
+#section_wrap div.others a{
 	display: inline-block;
 	width: 200px;
 	padding: 10px 0;
