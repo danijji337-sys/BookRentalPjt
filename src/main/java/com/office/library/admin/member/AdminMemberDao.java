@@ -307,7 +307,7 @@ public class AdminMemberDao {
 	public AdminMemberDto selectAdminMidAndMNAmeAndMMail(String a_m_id, String a_m_name, String a_m_mail) {
 		System.out.println(CLASS_NAME.concat("selectAdminMidAndMNAmeAndMMail()"));
 		String sql = "Select * from tbl_admin_member "
-				+ "where a_m_id = ? AND a_m_name = ? AND a_m_mail";
+				+ "where a_m_id = ? AND a_m_name = ? AND a_m_mail = ?";
 
 		List<AdminMemberDto> adminMemberDtos = new Vector<AdminMemberDto>();
 		

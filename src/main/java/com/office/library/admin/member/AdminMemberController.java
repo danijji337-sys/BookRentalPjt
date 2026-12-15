@@ -20,7 +20,7 @@ public class AdminMemberController {
 	final private String CLASS_NAME = "[AdminMemberController] ";
 	
 	// @Autowired
-	final private AdminMemberService adminMemberService;
+	final private IAdminMemberservice adminMemberService;
 	
 	@Autowired
 	public AdminMemberController(AdminMemberService adminMemberService) {
