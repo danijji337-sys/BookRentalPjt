@@ -1,12 +1,16 @@
 package com.office.library.book.admin;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.ModelAndView;
 
 import com.office.library.book.BookDto;
 import com.office.library.book.admin.util.UploadFileService;
@@ -55,12 +59,48 @@ public class BookController {
 			
 		}
 		
+		// to Service
+		int result = bookService.registerBookConfirm(bookDto);
 		
+		if (result == BookService.BOOK_ISBN_ALREDY_EXIST
+				||
+			result == BookService.BOOK_REGISTER_FAIL) {
+			
+			nextPage = "admin/book/register_book_ng";
+		}
 		
 		return nextPage;
 	}
 	
-	
+	@GetMapping("/searchBookConfirm")
+	public String searchBookConfirm(BookDto bookDto, Model model) {
+		System.out.println(CLASS_NAME.concat("searchBookConfirm()"));
+		
+		String nextPage = "admin/book/search_book";
+		
+		List<BookDto> bookDtos =
+				bookService.searchBookConfirm(bookDto.getB_name());
+		
+		model.addAttribute("bookDtos", bookDtos);
+		
+		return nextPage;
+	}
+
+	// 도서 상세 확인
+	@GetMapping("/bookDetail")
+	public ModelAndView bookDetail(@RequestParam int b_no, Model model) {
+		System.out.println(CLASS_NAME.concat("bookDetail()"));
+		
+		String nextPage = "admin/book/book_detail";
+		
+		BookDto bookDto = bookService.bookDetail(b_no);
+		
+		ModelAndView modelAndView = new ModelAndView();
+		modelAndView.setViewName(nextPage);
+		modelAndView.addObject("bookDto", bookDto);
+		
+		return modelAndView;
+	}
 	
 }
 

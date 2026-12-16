@@ -11,7 +11,7 @@ public class BookDto {
 	private String b_isbn;
 	private String b_call_number;
 	private int b_rental_able;
-	private String b_regdat;
+	private String b_regdate;
 	private String b_moddate;
 	
 	public BookDto() {
@@ -19,7 +19,7 @@ public class BookDto {
 	}
 
 	public BookDto(int b_no, String b_thumbnail, String b_name, String b_author, String b_publisher,
-			String b_publish_year, String b_isbn, String b_call_number, int b_rental_able, String b_regdat,
+			String b_publish_year, String b_isbn, String b_call_number, int b_rental_able, String b_regdate,
 			String b_moddate) {
 		this.b_no = b_no;
 		this.b_thumbnail = b_thumbnail;
@@ -30,7 +30,7 @@ public class BookDto {
 		this.b_isbn = b_isbn;
 		this.b_call_number = b_call_number;
 		this.b_rental_able = b_rental_able;
-		this.b_regdat = b_regdat;
+		this.b_regdate = b_regdate;
 		this.b_moddate = b_moddate;
 	}
 	
@@ -118,12 +118,12 @@ public class BookDto {
 		this.b_rental_able = b_rental_able;
 	}
 
-	public String getB_regdat() {
-		return b_regdat;
+	public String getB_regdate() {
+		return b_regdate;
 	}
 
-	public void setB_regdat(String b_regdat) {
-		this.b_regdat = b_regdat;
+	public void setB_regdate(String b_regdat) {
+		this.b_regdate = b_regdat;
 	}
 
 	public String getB_moddate() {

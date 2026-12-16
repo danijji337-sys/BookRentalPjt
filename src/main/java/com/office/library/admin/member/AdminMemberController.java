@@ -90,7 +90,7 @@ public class AdminMemberController {
 		
 	}
 	
-	@GetMapping("/logoutConFirm")
+	@GetMapping("/logoutConfirm")
 	public String logoutForm(HttpSession session) {
 		System.out.println(CLASS_NAME.concat("logoutForm()"));
 		
