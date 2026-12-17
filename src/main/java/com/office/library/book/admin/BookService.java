@@ -16,6 +16,9 @@ public class BookService {
 	final static public int BOOK_REGISTER_SUCCESS = 1;
 	final static public int BOOK_REGISTER_FAIL = -1;
 	
+	final static public int BOOK_MODIFY_SUCCESS = 1;
+	final static public int BOOK_MODIFY_FAIL = 0;
+	
 	final private BookDao bookDao;
 	
 	@Autowired
@@ -62,6 +65,21 @@ public class BookService {
 		
 		
 		return bookDao.selectBooksByBNo(b_no);
+	}
+
+	public BookDto modifyBookForm(int b_no) {
+		System.out.println(CLASS_NAME.concat("registerBookConfirm()"));
+		
+		
+		return bookDao.selectBooksByBNo(b_no);
+	}
+
+	public int modifyBookConfirm(BookDto bookDto) {
+		System.out.println(CLASS_NAME.concat("modifyBookConfirm()"));
+		
+		
+		
+		return bookDao.updateBooksByBNo(bookDto);
 	}
 	
 	

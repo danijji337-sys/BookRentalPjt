@@ -90,7 +90,7 @@ public class AdminMemberController {
 		
 	}
 	
-	@GetMapping("/logoutConfirm")
+	@GetMapping("/logoutConFirm")
 	public String logoutForm(HttpSession session) {
 		System.out.println(CLASS_NAME.concat("logoutForm()"));
 		
@@ -122,14 +122,23 @@ public class AdminMemberController {
 	// Model : 서버에서 클라이언트로 데이터만 전송할 때
 	// ModelAndView : 서버에서 클라이언트로 데이터와 뷰까지 전달할 떄
 	@GetMapping("/listupAdmin")
-	public ModelAndView listupAdmin(Model model) {
+	public ModelAndView listupAdmin(Model model, HttpSession session) {
 		System.out.println(CLASS_NAME.concat("listupAdmin()"));
 		
 		String nextPage = "admin/member/listup_admins";
 		
+		ModelAndView modelAndView = new ModelAndView();
+		
+		Object obj = session.getAttribute("signInedAdminMemberID");
+		
+		if(obj == null) {
+			modelAndView.setViewName("redirect:/admin/member/loginForm");
+			return modelAndView;
+			
+		}			
+		
 		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
 		
-		ModelAndView modelAndView = new ModelAndView();
 		modelAndView.setViewName(nextPage);
 		modelAndView.addObject("adminMemberDtos", adminMemberDtos);
 		
@@ -140,10 +149,15 @@ public class AdminMemberController {
 	}
 
 	@GetMapping("/setAdminApproval")
-	public String setAdminApproval(@RequestParam("a_m_no") int a_m_no) {
+	public String setAdminApproval(@RequestParam("a_m_no") int a_m_no,
+			HttpSession session) {
 		System.out.println(CLASS_NAME.concat("setAdminApproval()"));
 		
 		String nextPage = "redirect:/admin/member/listupAdmin";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		if(object == null) 
+			return "redirect:/admin/member/loginForm";
 		
 		adminMemberService.setAdminApproval(a_m_no);
 		
@@ -159,6 +173,8 @@ public class AdminMemberController {
 		String nextPage = "admin/member/modify_account_form";
 		
 		Object object = session.getAttribute("signInedAdminMemberID");
+		if(object == null) 
+			return "redirect:/admin/member/loginForm";
 		
 		AdminMemberDto signInedAdminMemberDto =
 				adminMemberService.modifyAccountForm(String.valueOf(object));
