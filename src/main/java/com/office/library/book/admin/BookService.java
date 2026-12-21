@@ -76,10 +76,22 @@ public class BookService {
 
 	public int modifyBookConfirm(BookDto bookDto) {
 		System.out.println(CLASS_NAME.concat("modifyBookConfirm()"));
-		
-		
+				
 		
 		return bookDao.updateBooksByBNo(bookDto);
+	}
+
+	public int deleteBookConfirm(int b_no) {
+		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
+		
+		
+		return bookDao.deleteBooksByBNo(b_no);
+	}
+
+	public List<BookDto> getAllBooks() {
+		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
+		
+		return bookDao.selectAllBooks();
 	}
 	
 	
