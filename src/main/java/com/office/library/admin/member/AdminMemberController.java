@@ -13,8 +13,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
+import lombok.RequiredArgsConstructor;
+
 @Controller
 @RequestMapping("/admin/member")
+@RequiredArgsConstructor
 public class AdminMemberController {
 	
 	final private String CLASS_NAME = "[AdminMemberController] ";
@@ -22,11 +25,12 @@ public class AdminMemberController {
 	// @Autowired
 	final private IAdminMemberservice adminMemberService;
 	
-	@Autowired
+	// @Autowired
+	/*
 	public AdminMemberController(AdminMemberService adminMemberService) {
 		this.adminMemberService = adminMemberService;
 	}
-	
+	*/
 	
 	
 	// 회원가입 양식
