@@ -3,6 +3,7 @@ package com.office.library.user.member;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 
@@ -25,14 +26,27 @@ public class UserMemberController {
 	public String createAccountForm() {
 		System.out.println(CLASS_NAME.concat("createAccountForm()"));
 		
-		String nextPage = "admin/member/create_account_form";
+		String nextPage = "user/member/create_account_form";
 		
 		return nextPage;
 		
 	}
 	
 	// 회원가입 확인
-	
+	@PostMapping("/createAccountConFirm")
+	public String createAccountConFirm(UserMemberDto userMemberDto) {
+		System.out.println(CLASS_NAME.concat("createAccountConFirm()"));
+		
+		String nextPage = "user/member/create_account_ok";
+		
+		int result = userMemberService.createAccountConFirm(userMemberDto);
+		
+		if (result <= UserMemberServiceImpl.USER_ACCOUNT_ALRADY_EXIST)
+			nextPage = "admin/member/create_account_ng";
+		
+		return nextPage;
+		
+	}
 	// 로그인 양식
 	
 	// 로그인 확인

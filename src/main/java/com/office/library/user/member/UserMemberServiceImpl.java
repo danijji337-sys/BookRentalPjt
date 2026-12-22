@@ -1,6 +1,7 @@
 package com.office.library.user.member;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -11,11 +12,42 @@ public class UserMemberServiceImpl implements UserMemberService{
 	
 	final private UserMemberDao userMemberDao;
 	final private PasswordEncoder passwordEncoder;
+	final private JavaMailSenderImpl javaMailSenderImpl;
 	
 	@Autowired
-	public UserMemberServiceImpl(UserMemberDao userMemberDao, PasswordEncoder passwordEncoder) {
+	public UserMemberServiceImpl(UserMemberDao userMemberDao,
+			PasswordEncoder passwordEncoder,
+			JavaMailSenderImpl javaMailSenderImpl) {
 		this.userMemberDao = userMemberDao;
 		this.passwordEncoder = passwordEncoder;
+		this.javaMailSenderImpl = javaMailSenderImpl;
+	}
+
+	@Override
+	public int createAccountConFirm(UserMemberDto userMemberDto) {
+		System.out.println(CLASS_NAME.concat("createAccountConFirm()"));
 		
+		// ID 중복체크
+		boolean isMember = userMemberDao.IsUserMember(userMemberDto.getU_m_id());
+		
+		// 회원가입
+		if (!isMember) {
+			String encodedPassword = passwordEncoder.encode(userMemberDto.getU_m_pw());
+			userMemberDto.setU_m_pw(encodedPassword);
+			int result = userMemberDao.insertNewMember(userMemberDto);
+			
+			if (result > 0) {
+				return USER_ACCOUNT_CREATE_SUCCESS;
+				
+			} else {
+				return USER_ACCOUNT_CREATE_FAIL;
+				
+			}
+			
+		} else {
+			
+			return USER_ACCOUNT_ALRADY_EXIST;
+		}
+
 	}
 }
