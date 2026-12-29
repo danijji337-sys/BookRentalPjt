@@ -26,7 +26,7 @@
 			</div>
 			
 			<div class="login">
-				<a href="<c:url value='/admin/member/loginform'/>">LOGIN</a>
+				<a href="<c:url value='/admin/member/loginForm'/>">LOGIN</a>
 			</div>
 			
 		</div>

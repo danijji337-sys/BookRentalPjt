@@ -27,7 +27,7 @@
 			
 			<div class="others">
 				<a href="<c:url value='/admin/member/createAccountForm'/>">create account</a>
-				<a href="<c:url value='/admin/member/loginform'/>">LOGIN</a>
+				<a href="<c:url value='/admin/member/loginForm'/>">LOGIN</a>
 			</div>
 			
 		</div>

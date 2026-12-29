@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 
 import com.office.library.book.BookDto;
 
+//@Repository("admin.BookDao")
 @Repository
 public class BookDao {
 
@@ -244,7 +245,7 @@ public class BookDao {
 		System.out.println(CLASS_NAME.concat("selectAllBooks()"));
 		
 		String sql = "Select * from tbl_book "
-				+ "order by b_regdate desc = ?";
+				+ "order by b_regdate desc";
 		
 		List<BookDto> bookDtos = new ArrayList<BookDto>();
 		try {
