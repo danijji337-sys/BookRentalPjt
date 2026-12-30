@@ -101,7 +101,8 @@ public class AdminMemberController {
 		
 		String nextPage = "redirect:/admin";
 		
-		session.invalidate();
+		//session.invalidate();
+		session.removeAttribute("signInedAdminMemberID");
 		
 		return nextPage;
 		

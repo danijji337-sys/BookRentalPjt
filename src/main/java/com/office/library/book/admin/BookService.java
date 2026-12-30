@@ -56,7 +56,6 @@ public class BookService {
 	public List<BookDto> searchBookConfirm(String b_name) {
 		System.out.println(CLASS_NAME.concat("searchBookConfirm()"));
 		
-		bookDao.selectBooksByBName(b_name);
 		
 		return bookDao.selectBooksByBName(b_name);
 	}

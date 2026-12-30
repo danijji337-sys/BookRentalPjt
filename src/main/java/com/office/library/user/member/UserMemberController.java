@@ -87,7 +87,18 @@ public class UserMemberController {
 	// 계정 수정 확인
 	
 	// 로그아웃 확인
-	
+	@GetMapping("/logoutConFirm")
+	public String logoutForm(HttpSession session) {
+		System.out.println(CLASS_NAME.concat("logoutForm()"));
+		
+		String nextPage = "redirect:/";
+		
+		//session.invalidate();
+		session.removeAttribute("signInedUserMemberID");
+		
+		return nextPage;
+		
+	}
 	// 비밀번호 찾기
 	
 	// 비밀번호 찾기 확인
